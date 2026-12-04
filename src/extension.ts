@@ -18,6 +18,14 @@ interface FollowArgs {
   subpath?: string;
 }
 
+/**
+ * A URI's path with the Windows drive letter lower-cased. VS Code hands out
+ * both `/D:/x` and `/d:/x` for the same file, which breaks path comparisons.
+ */
+function pathOf(uri: vscode.Uri): string {
+  return uri.path.replace(/^\/([A-Za-z]):/, (_, d: string) => `/${d.toLowerCase()}:`);
+}
+
 /** In-memory index of workspace files, kept up to date by a file watcher. */
 class FileIndex implements FileLookup, vscode.Disposable {
   private readonly paths = new Set<string>();
@@ -44,19 +52,19 @@ class FileIndex implements FileLookup, vscode.Disposable {
   }
 
   private add(u: vscode.Uri) {
-    if (this.paths.has(u.path)) return;
-    this.paths.add(u.path);
-    const key = posix.basename(u.path).toLowerCase();
+    if (this.paths.has(pathOf(u))) return;
+    this.paths.add(pathOf(u));
+    const key = posix.basename(pathOf(u)).toLowerCase();
     let set = this.names.get(key);
     if (!set) this.names.set(key, (set = new Set()));
-    set.add(u.path);
+    set.add(pathOf(u));
   }
 
   private remove(u: vscode.Uri) {
     // A deleted folder only fires one event: drop everything under it too.
-    const prefix = u.path.endsWith('/') ? u.path : u.path + '/';
+    const prefix = pathOf(u).endsWith('/') ? pathOf(u) : pathOf(u) + '/';
     for (const p of [...this.paths]) {
-      if (p === u.path || p.startsWith(prefix)) {
+      if (p === pathOf(u) || p.startsWith(prefix)) {
         this.paths.delete(p);
         this.names.get(posix.basename(p).toLowerCase())?.delete(p);
       }
@@ -98,8 +106,8 @@ async function isFile(uri: vscode.Uri): Promise<boolean> {
  */
 async function vaultRootFor(doc: vscode.Uri): Promise<string> {
   const folder = vscode.workspace.getWorkspaceFolder(doc);
-  const stop = folder?.uri.path ?? posix.dirname(doc.path);
-  let dir = posix.dirname(doc.path);
+  const stop = (folder ? pathOf(folder.uri) : posix.dirname(pathOf(doc)));
+  let dir = posix.dirname(pathOf(doc));
   while (true) {
     if (await isDirectory(doc.with({ path: posix.join(dir, '.obsidian') }))) return dir;
     if (dir === stop || dir === '/' || !dir.startsWith(stop)) break;
@@ -124,7 +132,7 @@ async function directCandidatesOnDisk(
 ): Promise<Set<string>> {
   const found = new Set<string>();
   if (!linkpath) return found;
-  const dir = posix.dirname(source.path);
+  const dir = posix.dirname(pathOf(source));
   for (const name of candidateNames(linkpath)) {
     for (const p of name.startsWith('/')
       ? [posix.join(vaultRoot, name)]
@@ -139,7 +147,7 @@ async function resolve(index: FileIndex, source: vscode.Uri, linkpath: string, k
   await index.ready;
   const vaultRoot = knownVaultRoot ?? (await vaultRootFor(source));
   const onDisk = await directCandidatesOnDisk(source, linkpath, vaultRoot);
-  const target = resolveLinkPath(linkpath, source.path, vaultRoot, lookupFor(index, onDisk));
+  const target = resolveLinkPath(linkpath, pathOf(source), vaultRoot, lookupFor(index, onDisk));
   return { vaultRoot, target: target ? source.with({ path: target }) : undefined };
 }
 
@@ -162,7 +170,7 @@ class ObsidianLinkProvider implements vscode.DocumentLinkProvider {
     const createMissing = vscode.workspace
       .getConfiguration('obsidianLinks', document.uri)
       .get<boolean>('createMissingNotes', true);
-    const sourceDir = posix.dirname(document.uri.path);
+    const sourceDir = posix.dirname(pathOf(document.uri));
     const vaultRoot = await vaultRootFor(document.uri);
     const result: vscode.DocumentLink[] = [];
 
@@ -210,7 +218,7 @@ async function newNoteLocation(source: vscode.Uri, vaultRoot: string, linkpath: 
       source.with({ path: posix.join(vaultRoot, '.obsidian', 'app.json') }),
     );
     const cfg = JSON.parse(Buffer.from(raw).toString('utf8'));
-    if (cfg.newFileLocation === 'current') folder = posix.dirname(source.path);
+    if (cfg.newFileLocation === 'current') folder = posix.dirname(pathOf(source));
     else if (cfg.newFileLocation === 'folder' && typeof cfg.newFileFolderPath === 'string') {
       folder = posix.join(vaultRoot, cfg.newFileFolderPath);
     }
