@@ -112,8 +112,8 @@ suite('Obsidian Style Links', () => {
       assert.fail('new file never became resolvable');
     } finally {
       await config.update('createMissingNotes', undefined, vscode.ConfigurationTarget.Global);
-      await vscode.workspace.fs.delete(newFile);
-      await vscode.workspace.fs.delete(src);
+      await vscode.workspace.fs.delete(newFile).then(undefined, () => undefined);
+      await vscode.workspace.fs.delete(src).then(undefined, () => undefined);
     }
   });
 });
