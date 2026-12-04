@@ -1,0 +1,84 @@
+{
+  "name": "obsidian-style-links",
+  "displayName": "Obsidian Style Links",
+  "description": "Cmd/Ctrl+click Obsidian-style links in Markdown — [[wikilinks]] and short [text](note) links — to open the right file, resolved the way Obsidian does.",
+  "version": "0.1.0",
+  "publisher": "igor-sirotin",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/igor-sirotin/vscode-obsidian-links.git"
+  },
+  "bugs": {
+    "url": "https://github.com/igor-sirotin/vscode-obsidian-links/issues"
+  },
+  "homepage": "https://github.com/igor-sirotin/vscode-obsidian-links#readme",
+  "keywords": [
+    "obsidian",
+    "markdown",
+    "wikilinks",
+    "links",
+    "notes",
+    "zettelkasten"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "obsidianLinks.follow",
+        "title": "Follow Obsidian Link"
+      }
+    ],
+    "configuration": {
+      "title": "Obsidian Style Links",
+      "properties": {
+        "obsidianLinks.createMissingNotes": {
+          "type": "boolean",
+          "default": true,
+          "description": "When following a link to a note that doesn't exist, offer to create it (like Obsidian does)."
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "obsidianLinks.follow",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run bundle -- --minify",
+    "bundle": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node16 --sourcemap",
+    "compile": "tsc -p .",
+    "lint": "tsc -p . --noEmit",
+    "test:unit": "npm run compile && node --test out/test/unit/",
+    "test:integration": "npm run compile && npm run bundle && node out/test/integration/runTests.js",
+    "test": "npm run test:unit && npm run test:integration",
+    "package": "vsce package",
+    "icon": "node scripts/make-icon.mjs"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.80.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "glob": "^15.0.0",
+    "mocha": "^12.0.3",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  }
+}
