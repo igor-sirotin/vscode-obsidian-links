@@ -2,10 +2,14 @@
   "name": "obsidian-style-links",
   "displayName": "Obsidian Style Links",
   "description": "Cmd/Ctrl+click Obsidian-style links in Markdown — [[wikilinks]] and short [text](note) links — to open the right file, resolved the way Obsidian does.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "igor-sirotin",
   "license": "MIT",
   "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0a0a0a",
+    "theme": "dark"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/igor-sirotin/vscode-obsidian-links.git"
@@ -13,7 +17,7 @@
   "bugs": {
     "url": "https://github.com/igor-sirotin/vscode-obsidian-links/issues"
   },
-  "homepage": "https://github.com/igor-sirotin/vscode-obsidian-links#readme",
+  "homepage": "https://igorsirotin.dev/projects/obsidian-style-links/",
   "keywords": [
     "obsidian",
     "markdown",
@@ -71,7 +75,7 @@
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
-    "@types/node": "^20.19.43",
+    "@types/node": "^22.20.7",
     "@types/vscode": "^1.80.0",
     "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^4.1.1",

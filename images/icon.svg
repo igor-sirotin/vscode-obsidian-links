@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Igor Sirotin Design System: grayscale only, inverted tile, no gradients or shadows. -->
+  <rect width="128" height="128" rx="28" fill="#0a0a0a"/>
+  <!-- [[ · ]] : a wikilink -->
+  <g fill="none" stroke="#fafafa" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 34H22v60h10"/>
+    <path d="M54 34H42v60h12"/>
+    <path d="M74 34h12v60H74"/>
+    <path d="M96 34h10v60H96"/>
+  </g>
+  <circle cx="64" cy="64" r="6" fill="#a3a3a3"/>
+</svg>
