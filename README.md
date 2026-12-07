@@ -47,14 +47,14 @@ Press <kbd>F5</kbd> in VS Code to launch an Extension Development Host.
 
 ### Publishing
 
-```sh
-npx vsce login <publisher>   # needs an Azure DevOps PAT with Marketplace → Manage scope
-npx vsce publish
-# and/or Open VSX (VSCodium, Cursor, …):
-npx ovsx publish obsidian-style-links-<version>.vsix -p <token>
-```
+Publishing a GitHub release whose tag matches `package.json` (`v<version>`) runs `.github/workflows/publish.yml`, which publishes to the VS Code Marketplace with Trusted Publishing (OIDC, no token).
 
-The `publisher` field in `package.json` must match your Marketplace publisher ID.
+The icon is rendered from `images/icon.svg` with `npm run icon`.
+
+## Links
+
+- Project page: [igorsirotin.dev/projects/obsidian-style-links](https://igorsirotin.dev/projects/obsidian-style-links/)
+- Issues: [GitHub](https://github.com/igor-sirotin/vscode-obsidian-links/issues)
 
 ## License
 
