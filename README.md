@@ -11,6 +11,14 @@ See [[Some Note]], [[Some Note#A Heading|alias]], [[Some Note#^block-id]] and ![
 
 VS Code on its own can't follow `2026-status-logos-delivery-integration` above: the file has no `.md` extension in the link and lives in a `milestones/` sub-folder, not next to the note. Obsidian finds it anyway — and now so does VS Code.
 
+## Install
+
+From the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=igor-sirotin.obsidian-style-links), or from a terminal:
+
+```sh
+code --install-extension igor-sirotin.obsidian-style-links
+```
+
 ## Features
 
 - **Short Markdown links** — `[text](note)` / `[text](note.md)` where the target is *not* next to the current file.
